@@ -1,0 +1,45 @@
+# Runs the breeding-program simulation on GitHub's servers whenever the code changes
+# and commits the results and figures back to the repository (about 5 minutes).
+name: Run breeding program simulation
+
+on:
+  push:
+    branches: [main]
+    paths: ["python/**", "requirements.txt", ".github/workflows/**"]
+  workflow_dispatch:        # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write           # lets the workflow commit the outputs back
+
+concurrency:
+  group: breeding-sim
+  cancel-in-progress: true
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Simulate 4 breeding strategies x 10 replicates
+        run: python python/run_simulation.py --reps 10
+
+      - name: Save results and figures to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results figures
+          if git diff --cached --quiet; then
+            echo "Outputs unchanged."
+          else
+            git commit -m "Update results and figures (automated run)"
+            git pull --rebase
+            git push
+          fi
