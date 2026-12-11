@@ -51,9 +51,9 @@ The genomic model (rrBLUP, equivalent to GBLUP) is retrained every year by REML 
 | Gain, years 1–10 | 3.35 | 3.60 | 5.88 | **5.97** |
 | Gain, years 11–20 | **2.60** | 2.57 | 1.26 | 1.97 |
 | **Total gain after 20 years** (± SE) | 5.94 ± 0.33 | 6.16 ± 0.33 | 7.14 ± 0.52 | **7.94 ± 0.43** |
-| Gain in released varieties | 5.62 | 5.65 | 5.83 | **6.80** |
+| Gain in released varieties | 5.62 | 5.65 | 5.84 | **6.80** |
 | Years to match PS's 20-year gain | 20 | 19 | 11 | **10** |
-| Genetic variance retained | **59%** | 43% | 1.9% | 5.5% |
+| Genetic variance retained | **59%** | 43% | 2.0% | 5.5% |
 | QTL still segregating at year 20 | **67%** | 54% | 2.8% | 7.4% |
 | Accuracy of DH-stage selection (years 1–10) | 0.25 | 0.44 | 0.45 | 0.46 |
 
@@ -65,7 +65,7 @@ The genomic model (rrBLUP, equivalent to GBLUP) is retrained every year by REML 
 
 - **Cycle time is the strongest lever.** Rapid-cycle GS nearly doubles genetic gain in the first decade (5.9 vs 3.3) and reaches the 20-year gain of phenotypic selection in about 10 years. This is the breeder's equation at work: R = i·r·σ / L, and L falls from about 3 years to 1.
 - **GS inside the old pipeline helps only a little.** Genomic prediction is far more accurate than headrow selection (0.44 vs 0.25), but the breeding cycle stays at 3 years, so the extra gain is small (6.2 vs 5.9).
-- **Speed costs diversity.** Rapid-cycle GS uses up almost all of the genetic variance in 20 years: less than 2% remains, and 97% of QTL are fixed. In the second decade its gain falls to half that of phenotypic selection, and prediction accuracy drops as the variance disappears.
+- **Speed costs diversity.** Rapid-cycle GS uses up almost all of the genetic variance in 20 years: only about 2% remains, and 97% of QTL are fixed. In the second decade its gain falls to half that of phenotypic selection, and prediction accuracy drops as the variance disappears.
 - **A simple diversity rule pays off.** Allowing at most 2 parents per family keeps more variance, gives the highest long-term gain (7.9) and the best released varieties. Optimal cross selection (Gorjanc et al. 2018) manages this trade-off more formally.
 - **Varieties lag the population by about 4 years.** The advantage of rapid cycling reaches farmers only after lines pass through the PYT, AYT and EYT stages.
 - **Efficiency:** in the gain-vs-diversity plot, phenotypic selection converts genetic diversity into gain most efficiently (the steepest curve). Rapid-cycle GS gains fastest but spends diversity fastest.
@@ -98,12 +98,13 @@ breeding-program-simulation/
 │   └── run_simulation.py    # burn-in, 4 strategies x 10 replicates, summaries, figures
 ├── results/
 ├── figures/
-└── requirements.txt         # pinned versions, so every run gives identical numbers
+└── requirements.txt         # pinned package versions for reproducible runs
 ```
 
 ## 🧠 Notes for learners
 
 - **Why simulate?** Real breeding programs can't be run twice. Simulation lets you test a change, such as genotyping, shorter cycles or more crosses, over decades before spending money on it. Because the true genetic values are known, accuracy and diversity can be measured exactly.
+- **Reproducibility:** the random seed and package versions are fixed. Tiny floating-point differences between computers can still flip a rare close selection decision, so a rerun elsewhere may differ in the last decimal places.
 - **Burn-in:** all strategies start from the same 10 years of phenotypic selection, so differences come from the strategy, not from the starting population.
 - **Limitations:** one additive trait; no G×E, dominance or epistasis; and the strategies are not cost-equalized (GS adds genotyping of 900 lines a year). A fair cost comparison would trade some field plots for genotyping.
 - **Next steps:** optimal contribution selection, cost-equal scenarios, multiple traits with a selection index, or a hybrid program with two heterotic pools (see [line-tester-analysis](https://github.com/diribac/line-tester-analysis)).
