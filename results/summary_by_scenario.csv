@@ -1,0 +1,5 @@
+scenario,description,gain_years_1_10,gain_years_11_20,gain_after_20_years,gain_after_20_years_se,variety_gain_after_20_years,years_to_match_PS_20yr_gain,genetic_variance_retained_pct,qtl_segregating_end_pct,dh_selection_accuracy_years_1_10,dh_selection_accuracy_years_11_20
+PS,Phenotypic selection (conventional),3.348,2.595,5.943,0.332,5.615,20,59.203,67.04,0.246,0.212
+GS,Genomic selection in the same pipeline,3.597,2.567,6.163,0.326,5.653,19,43.348,54.41,0.443,0.394
+RCGS,Rapid-cycle genomic selection,5.883,1.255,7.138,0.519,5.837,11,2.031,2.79,0.451,0.236
+RCGS_cap,"Rapid-cycle GS, max 2 parents per family",5.972,1.971,7.943,0.433,6.795,10,5.547,7.43,0.462,0.308
